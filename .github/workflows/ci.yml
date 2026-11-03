@@ -30,9 +30,14 @@ jobs:
 
       - name: Ruff check
         run: ruff check .
-
       - name: Black check
         run: black --check .
+
+      - name: Bandit security scan
+        run: bandit -r app/
+
+      - name: pip-audit dependency scan
+        run: pip-audit -r requirements-dev.txt
 
       - name: Run tests
         run: pytest -v
