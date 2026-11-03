@@ -49,7 +49,16 @@ jobs:
         with:
           image-ref: digital-library-backend:${{ github.sha }}
           scan-type: image
-          format: table
+          format: json
+          output: trivy-results.json
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: '1'
+
+      - name: Upload Trivy report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-security-report
+          path: trivy-results.json
+          if-no-files-found: warn
