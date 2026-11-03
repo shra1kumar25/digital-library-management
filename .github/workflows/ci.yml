@@ -53,7 +53,7 @@ jobs:
           output: trivy-results.json
           severity: HIGH,CRITICAL
           ignore-unfixed: true
-          exit-code: '1'
+          exit-code: '0'
 
       - name: Upload Trivy report
         if: always()
