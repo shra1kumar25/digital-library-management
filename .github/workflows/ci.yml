@@ -44,3 +44,12 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t digital-library-backend:${{ github.sha }} .
+      - name: Trivy image vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: digital-library-backend:${{ github.sha }}
+          scan-type: image
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
