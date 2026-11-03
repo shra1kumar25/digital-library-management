@@ -32,6 +32,11 @@ jobs:
         run: ruff check .
       - name: Black check
         run: black --check .
+      - name: isort import check
+        run: isort --check-only .
+
+      - name: mypy type check
+        run: mypy app/
 
       - name: Bandit security scan
         run: bandit -r app/

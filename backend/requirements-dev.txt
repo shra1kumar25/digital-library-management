@@ -5,3 +5,5 @@ ruff
 black
 bandit
 pip-audit
+isort
+mypy
