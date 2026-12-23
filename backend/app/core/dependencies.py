@@ -34,10 +34,11 @@ def get_current_user(
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         subject = payload.get("sub")
 
-if not isinstance(subject, str):
-    raise credentials_error
+        if not isinstance(subject, str):
+            raise credentials_error
 
-user_id = int(subject)
+        user_id = int(subject)
+
     except (jwt.InvalidTokenError, TypeError, ValueError):
         raise credentials_error
 
